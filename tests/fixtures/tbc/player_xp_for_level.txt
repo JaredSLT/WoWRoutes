@@ -1,0 +1,2 @@
+lvl	xp_for_next_level
+1	400

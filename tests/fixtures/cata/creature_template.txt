@@ -1,0 +1,2 @@
+entry	name	femaleName	minlevel	maxlevel	HealthScalingExpansion	HealthModifier
+6	Kobold Vermin	\N	1	2	0	1

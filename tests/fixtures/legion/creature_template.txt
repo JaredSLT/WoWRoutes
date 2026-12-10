@@ -1,0 +1,2 @@
+entry	name	femaleName	minlevel	maxlevel	HealthScalingExpansion	HealthModifier	HealthModifierExtra
+1	Training Dummy	\N	1	1	0	1	1

@@ -1,0 +1,2 @@
+Entry	Name	SubName	MinLevel	MaxLevel	Rank	MinLevelHealth	MaxLevelHealth
+6	Kobold Vermin	\N	1	2	0	42	55
