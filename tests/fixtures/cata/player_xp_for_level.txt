@@ -1,0 +1,2 @@
+Level	Experience
+1	400

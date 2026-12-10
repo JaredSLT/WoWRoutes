@@ -1,0 +1,2 @@
+entry	name	femaleName	minlevel	maxlevel	Health_mod
+6	Kobold Vermin	\N	1	2	1
