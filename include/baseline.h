@@ -21,4 +21,15 @@ typedef struct BaselineClock {
  */
 int baseline_time(const char *path, const BaselineClock *clock, FILE *out);
 
+/* Compare the pinned Zygor total with one generated step.
+ * Prints three lines: zygor, generated, then shorter <name> or same.
+ * Each clock is whole hours, whole minutes, and leftover seconds
+ * with two digits after the decimal.
+ * A missing guide prints "no baseline" and returns 0.
+ * Returns -1 if the clock, stream, or generated time is unusable,
+ * or the file cannot be parsed.
+ */
+int baseline_compare(const char *path, const BaselineClock *clock,
+                     double generated, FILE *out);
+
 #endif

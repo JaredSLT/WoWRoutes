@@ -1,6 +1,7 @@
 #define _POSIX_C_SOURCE 200809L
 
 #include "account.h"
+#include "baseline.h"
 #include "load.h"
 #include "search.h"
 
@@ -32,10 +33,12 @@ static void print_help(void)
         "  --mount MOUNT      Mount goal.\n"
         "  --profession NAME  Profession goal.\n"
         "  --completionist    Plan characters for race or class gates.\n"
+        "  --guide PATH       Compare a Zygor guide with the greedy step.\n"
         "  --help             Print this help, including WOWROUTES_DATA.\n"
         "\n"
         "Set WOWROUTES_DATA, or pass --data. --data overrides WOWROUTES_DATA.\n"
-        "A greedy step is written to route.txt.\n",
+        "A greedy step is written to route.txt.\n"
+        "With --guide, the printed clocks are hours, minutes, and seconds.\n",
         stdout);
 }
 
@@ -183,6 +186,7 @@ int main(int argc, char **argv)
     const char *zone = NULL;
     const char *mount = NULL;
     const char *profession = NULL;
+    const char *guide = NULL;
     const char *data;
     int level = 0;
     int completionist = 0;
@@ -242,6 +246,11 @@ int main(int argc, char **argv)
         } else if (strcmp(arg, "--profession") == 0) {
             if (take_value(argc, argv, &i, &profession) != 0) {
                 fprintf(stderr, "missing value for --profession\n");
+                return 2;
+            }
+        } else if (strcmp(arg, "--guide") == 0) {
+            if (take_value(argc, argv, &i, &guide) != 0) {
+                fprintf(stderr, "missing value for --guide\n");
                 return 2;
             }
         } else {
@@ -355,8 +364,22 @@ int main(int argc, char **argv)
                 if (search_greedy(&goal, &world, ROUTE_PATH, &result) != 0) {
                     fprintf(stderr, "search failed\n");
                     failed = 1;
-                } else if (result.chosen != NULL) {
-                    printf("chosen %s\n", result.chosen);
+                } else {
+                    if (text_ok(guide)) {
+                        BaselineClock clock;
+
+                        clock.speed = world.speed;
+                        clock.health = world.health;
+                        clock.damage_per_second = 10;
+                        if (baseline_compare(guide, &clock, result.seconds,
+                                             stdout) != 0) {
+                            fprintf(stderr, "guide compare failed\n");
+                            failed = 1;
+                        }
+                    }
+                    if (result.chosen != NULL) {
+                        printf("chosen %s\n", result.chosen);
+                    }
                 }
             }
             if (completionist) {
